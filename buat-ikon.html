@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Ikon Kedai RRN</title>
+  <style>
+    body { font-family: sans-serif; background: #F7F4EF; color: #2B1B12; text-align: center; padding: 24px; }
+    canvas { border-radius: 24px; max-width: 240px; height: auto; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    button { margin: 12px 6px; padding: 14px 18px; font-size: 15px; font-weight: 700; border: 0; border-radius: 12px; background: #2B1B12; color: #F7F4EF; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Ikon Kedai RRN</h2>
+  <canvas id="c" width="512" height="512"></canvas>
+  <div>
+    <button onclick="unduh(192, 'icon-192.png')">Unduh icon-192.png</button>
+    <button onclick="unduh(512, 'icon-512.png')">Unduh icon-512.png</button>
+  </div>
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#2B1B12';
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = '#C8823B';
+    ctx.lineWidth = 20;
+    ctx.strokeRect(28, 28, 456, 456);
+    ctx.fillStyle = '#F7F4EF';
+    ctx.font = 'bold 150px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('RRN', 256, 230);
+    ctx.fillStyle = '#E09F5A';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillText('KEDAI RRN', 256, 348);
+
+    function unduh(ukuran, namaFile) {
+      const temp = document.createElement('canvas');
+      temp.width = ukuran;
+      temp.height = ukuran;
+      temp.getContext('2d').drawImage(canvas, 0, 0, ukuran, ukuran);
+      const link = document.createElement('a');
+      link.download = namaFile;
+      link.href = temp.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>
